@@ -5,7 +5,10 @@ import contabilidade.saas.demo.auth.dto.ApiResponse;
 import contabilidade.saas.demo.auth.dto.AuthResponse;
 import contabilidade.saas.demo.auth.dto.LoginRequest;
 import contabilidade.saas.demo.auth.dto.RegisterRequest;
+import contabilidade.saas.demo.auth.dto.UserResponse;
 import contabilidade.saas.demo.auth.service.AuthService;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import java.time.Duration;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,11 +20,9 @@ import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/auth")
 public class AuthController {
 
     private static final Duration TOKEN_MAX_AGE = Duration.ofDays(7);
@@ -33,7 +34,7 @@ public class AuthController {
         this.secureCookie = secureCookie;
     }
 
-    @PostMapping("/register")
+    @PostMapping("/auth/register")
     public ResponseEntity<ApiResponse> register(@Valid @RequestBody RegisterRequest request) {
         AuthResponse response = authService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED)
@@ -41,7 +42,7 @@ public class AuthController {
                 .body(new ApiResponse(response.user(), "Usuário cadastrado com sucesso"));
     }
 
-    @PostMapping("/login")
+    @PostMapping("/auth/login")
     public ResponseEntity<ApiMessage> login(@Valid @RequestBody LoginRequest request) {
         AuthResponse response = authService.login(request);
         return ResponseEntity.ok()
@@ -49,9 +50,15 @@ public class AuthController {
                 .body(new ApiMessage("Login realizado com sucesso"));
     }
 
-    @GetMapping("/csrf")
+    @GetMapping("/auth/csrf")
     public ApiMessage csrf(CsrfToken csrfToken) {
         return new ApiMessage("CSRF token issued");
+    }
+
+    @GetMapping({"/api/auth/me", "/auth/me"})
+    public UserResponse me(HttpServletRequest request) {
+        Cookie[] cookies = request.getCookies();
+        return authService.me(cookies);
     }
 
     private ResponseCookie tokenCookie(String token) {

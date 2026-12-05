@@ -2,6 +2,7 @@ package contabilidade.saas.demo.auth;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -10,6 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import contabilidade.saas.demo.auth.dto.LoginRequest;
 import contabilidade.saas.demo.auth.dto.RegisterRequest;
+import contabilidade.saas.demo.security.JwtService;
 import contabilidade.saas.demo.user.entity.User;
 import contabilidade.saas.demo.user.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -20,6 +22,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.ObjectMapper;
+import java.util.UUID;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -33,6 +36,9 @@ class AuthenticationIntegrationTests {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private JwtService jwtService;
 
     @BeforeEach
     void clearUsers() {
@@ -110,13 +116,50 @@ class AuthenticationIntegrationTests {
     @Test
     void allowsReactCorsPreflightAndIssuesCsrfCookie() throws Exception {
         mockMvc.perform(options("/auth/login")
-                        .header("Origin", "http://localhost:3000")
+                        .header("Origin", "http://localhost:5173")
                         .header("Access-Control-Request-Method", "POST"))
                 .andExpect(status().isOk())
-                .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:3000"))
+                .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5173"))
                 .andExpect(header().string("Access-Control-Allow-Credentials", "true"));
 
         mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/auth/csrf").with(csrf()))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    void meRequiresCookieAndRejectsInvalidCookie() throws Exception {
+        mockMvc.perform(get("/api/auth/me"))
+                .andExpect(status().isUnauthorized());
+
+        mockMvc.perform(get("/api/auth/me").cookie(new jakarta.servlet.http.Cookie("token", "invalid-token")))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void meReturnsOnlyPublicUserFieldsForValidCookie() throws Exception {
+        User user = userRepository.save(new User("Lucas", "lucas@example.com", "hashed-password"));
+        String token = jwtService.generateToken(user.getId());
+
+        mockMvc.perform(get("/api/auth/me")
+                        .header("Origin", "http://localhost:5173")
+                        .cookie(new jakarta.servlet.http.Cookie("token", token)))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5173"))
+                .andExpect(header().string("Access-Control-Allow-Credentials", "true"))
+                .andExpect(jsonPath("$.id").value(user.getId().toString()))
+                .andExpect(jsonPath("$.name").value("Lucas"))
+                .andExpect(jsonPath("$.email").value("lucas@example.com"))
+                .andExpect(jsonPath("$.password").doesNotExist())
+                .andExpect(jsonPath("$.token").doesNotExist())
+                .andExpect(jsonPath("$.hash").doesNotExist());
+    }
+
+    @Test
+    void meReturnsNotFoundForValidTokenWithMissingUser() throws Exception {
+        String token = jwtService.generateToken(UUID.randomUUID());
+
+        mockMvc.perform(get("/api/auth/me")
+                        .cookie(new jakarta.servlet.http.Cookie("token", token)))
+                .andExpect(status().isNotFound());
     }
 }
