@@ -1,0 +1,134 @@
+{
+  "mvnw": {
+    "mtime": 1795830156.6838164,
+    "seen": 1796396004.464214,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": "ab50dd89da7da2346b28003352eeeeeb"
+  },
+  "pom.xml": {
+    "mtime": 1796095096.4217515,
+    "seen": 1796396004.4642217,
+    "ast_hash": "abc3250d9af0214c017c87d342f983da",
+    "semantic_hash": "abc3250d9af0214c017c87d342f983da"
+  },
+  "src/main/java/contabilidade/saas/demo/DemoApplication.java": {
+    "mtime": 1795830156.6878164,
+    "seen": 1796396004.4642253,
+    "ast_hash": "770a14ac232541a853304b76cc4548da",
+    "semantic_hash": "770a14ac232541a853304b76cc4548da"
+  },
+  "src/main/java/contabilidade/saas/demo/auth/controller/AuthController.java": {
+    "mtime": 1796004469.8366222,
+    "seen": 1796396004.4642274,
+    "ast_hash": "6faa8e5809f0bb224627d5bb6a0d1e7b",
+    "semantic_hash": "6faa8e5809f0bb224627d5bb6a0d1e7b"
+  },
+  "src/main/java/contabilidade/saas/demo/auth/dto/ApiMessage.java": {
+    "mtime": 1796004361.2718627,
+    "seen": 1796396004.4642293,
+    "ast_hash": "aafb6b6f6d1714cdc23bb179fa7344ff",
+    "semantic_hash": "aafb6b6f6d1714cdc23bb179fa7344ff"
+  },
+  "src/main/java/contabilidade/saas/demo/auth/dto/ApiResponse.java": {
+    "mtime": 1796004360.9633424,
+    "seen": 1796396004.4642315,
+    "ast_hash": "56392aa8e566820937ad5f634a4be6ca",
+    "semantic_hash": "56392aa8e566820937ad5f634a4be6ca"
+  },
+  "src/main/java/contabilidade/saas/demo/auth/dto/AuthResponse.java": {
+    "mtime": 1796004360.665825,
+    "seen": 1796396004.4642336,
+    "ast_hash": "0d9b36d2d21957f5236ec5ad712c9175",
+    "semantic_hash": "0d9b36d2d21957f5236ec5ad712c9175"
+  },
+  "src/main/java/contabilidade/saas/demo/auth/dto/LoginRequest.java": {
+    "mtime": 1796004360.0518253,
+    "seen": 1796396004.4642355,
+    "ast_hash": "c5a36800577d9ceeba5d2f57956a6d8d",
+    "semantic_hash": "c5a36800577d9ceeba5d2f57956a6d8d"
+  },
+  "src/main/java/contabilidade/saas/demo/auth/dto/RegisterRequest.java": {
+    "mtime": 1796004359.745306,
+    "seen": 1796396004.4642375,
+    "ast_hash": "79e36ce21f268c2728447bd9635d56c1",
+    "semantic_hash": "79e36ce21f268c2728447bd9635d56c1"
+  },
+  "src/main/java/contabilidade/saas/demo/auth/dto/UserResponse.java": {
+    "mtime": 1796004360.363825,
+    "seen": 1796396004.4642396,
+    "ast_hash": "49e213b838fd49082e16ac557ae92de0",
+    "semantic_hash": "49e213b838fd49082e16ac557ae92de0"
+  },
+  "src/main/java/contabilidade/saas/demo/auth/exception/GlobalExceptionHandler.java": {
+    "mtime": 1796004470.1486208,
+    "seen": 1796396004.4642417,
+    "ast_hash": "4bb600bffb2cc0619718501ece2bdebc",
+    "semantic_hash": "4bb600bffb2cc0619718501ece2bdebc"
+  },
+  "src/main/java/contabilidade/saas/demo/auth/exception/InvalidCredentialsException.java": {
+    "mtime": 1796004362.084681,
+    "seen": 1796396004.4642441,
+    "ast_hash": "b4f8153e2cf77854a9e58f217a134dd2",
+    "semantic_hash": "b4f8153e2cf77854a9e58f217a134dd2"
+  },
+  "src/main/java/contabilidade/saas/demo/auth/exception/UserAlreadyExistsException.java": {
+    "mtime": 1796004361.787375,
+    "seen": 1796396004.464246,
+    "ast_hash": "5e59a75239e0dab08d97361772aee6bf",
+    "semantic_hash": "5e59a75239e0dab08d97361772aee6bf"
+  },
+  "src/main/java/contabilidade/saas/demo/auth/service/AuthService.java": {
+    "mtime": 1796004404.5292957,
+    "seen": 1796396004.4642484,
+    "ast_hash": "46ebc41fd2628003c2b8fd11c5db5a3a",
+    "semantic_hash": "46ebc41fd2628003c2b8fd11c5db5a3a"
+  },
+  "src/main/java/contabilidade/saas/demo/config/CorsConfig.java": {
+    "mtime": 1796098773.681,
+    "seen": 1796396004.4642503,
+    "ast_hash": "6b51cd6fa403b9f753557a700121073a",
+    "semantic_hash": "6b51cd6fa403b9f753557a700121073a"
+  },
+  "src/main/java/contabilidade/saas/demo/config/SecurityConfig.java": {
+    "mtime": 1796004623.0545976,
+    "seen": 1796396004.4642525,
+    "ast_hash": "26f6163722bea094541154abd700c86e",
+    "semantic_hash": "26f6163722bea094541154abd700c86e"
+  },
+  "src/main/java/contabilidade/saas/demo/security/JwtAuthenticationFilter.java": {
+    "mtime": 1796004404.0218496,
+    "seen": 1796396004.4642541,
+    "ast_hash": "38204a626874a3a9489056660b30c83d",
+    "semantic_hash": "38204a626874a3a9489056660b30c83d"
+  },
+  "src/main/java/contabilidade/saas/demo/security/JwtService.java": {
+    "mtime": 1796004541.7298396,
+    "seen": 1796396004.4642563,
+    "ast_hash": "6427abf230c2ee1024c4915677aa4843",
+    "semantic_hash": "6427abf230c2ee1024c4915677aa4843"
+  },
+  "src/main/java/contabilidade/saas/demo/user/entity/User.java": {
+    "mtime": 1796095324.041,
+    "seen": 1796396004.4642582,
+    "ast_hash": "50f9bab3a042769a560c3c3c5d2ce4f2",
+    "semantic_hash": "50f9bab3a042769a560c3c3c5d2ce4f2"
+  },
+  "src/main/java/contabilidade/saas/demo/user/repository/UserRepository.java": {
+    "mtime": 1796004359.2307868,
+    "seen": 1796396004.46426,
+    "ast_hash": "3e90f6c0a1d8060982fbb3f764f637b1",
+    "semantic_hash": "3e90f6c0a1d8060982fbb3f764f637b1"
+  },
+  "src/test/java/contabilidade/saas/demo/DemoApplicationTests.java": {
+    "mtime": 1795830156.6878164,
+    "seen": 1796396004.4642622,
+    "ast_hash": "cc8f74a83c2fceb2030aae22465cfb5d",
+    "semantic_hash": "cc8f74a83c2fceb2030aae22465cfb5d"
+  },
+  "src/test/java/contabilidade/saas/demo/auth/AuthenticationIntegrationTests.java": {
+    "mtime": 1796005455.6830592,
+    "seen": 1796396004.4642642,
+    "ast_hash": "4a11748cfd6eef1e0f010f72f53ace29",
+    "semantic_hash": "4a11748cfd6eef1e0f010f72f53ace29"
+  }
+}
