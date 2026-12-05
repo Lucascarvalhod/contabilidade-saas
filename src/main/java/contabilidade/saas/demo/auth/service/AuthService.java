@@ -6,9 +6,12 @@ import contabilidade.saas.demo.auth.dto.RegisterRequest;
 import contabilidade.saas.demo.auth.dto.UserResponse;
 import contabilidade.saas.demo.auth.exception.InvalidCredentialsException;
 import contabilidade.saas.demo.auth.exception.UserAlreadyExistsException;
+import contabilidade.saas.demo.auth.exception.UserNotFoundException;
 import contabilidade.saas.demo.security.JwtService;
 import contabilidade.saas.demo.user.entity.User;
 import contabilidade.saas.demo.user.repository.UserRepository;
+import jakarta.servlet.http.Cookie;
+import java.util.UUID;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -17,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class AuthService {
 
+    private static final String JWT_COOKIE_NAME = "token";
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
@@ -48,6 +52,36 @@ public class AuthService {
             throw new InvalidCredentialsException();
         }
         return createAuthResponse(user);
+    }
+
+    @Transactional(readOnly = true)
+    public UserResponse me(Cookie[] cookies) {
+        String token = findToken(cookies);
+        if (token == null) {
+            throw new InvalidCredentialsException();
+        }
+
+        UUID userId;
+        try {
+            userId = jwtService.extractUserId(token);
+        } catch (RuntimeException exception) {
+            throw new InvalidCredentialsException();
+        }
+
+        User user = userRepository.findById(userId).orElseThrow(UserNotFoundException::new);
+        return new UserResponse(user.getId(), user.getName(), user.getEmail());
+    }
+
+    private String findToken(Cookie[] cookies) {
+        if (cookies == null) {
+            return null;
+        }
+        for (Cookie cookie : cookies) {
+            if (JWT_COOKIE_NAME.equals(cookie.getName())) {
+                return cookie.getValue();
+            }
+        }
+        return null;
     }
 
     private AuthResponse createAuthResponse(User user) {
