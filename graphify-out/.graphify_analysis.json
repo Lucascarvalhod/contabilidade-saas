@@ -5,6 +5,7 @@
       "autowired",
       "csrf",
       "email",
+      "get",
       "header",
       "jsonpath",
       "mediatype",
@@ -21,10 +22,14 @@
       "src_main_java_contabilidade_saas_demo_auth_dto_loginrequest_loginrequest",
       "src_main_java_contabilidade_saas_demo_auth_dto_registerrequest",
       "src_main_java_contabilidade_saas_demo_auth_dto_registerrequest_registerrequest",
+      "src_main_java_contabilidade_saas_demo_security_jwtservice_jwtservice_generatetoken",
       "src_test_java_contabilidade_saas_demo_auth_authenticationintegrationtests",
       "src_test_java_contabilidade_saas_demo_auth_authenticationintegrationtests_authenticationintegrationtests",
       "src_test_java_contabilidade_saas_demo_auth_authenticationintegrationtests_authenticationintegrationtests_clearusers",
       "src_test_java_contabilidade_saas_demo_auth_authenticationintegrationtests_authenticationintegrationtests_loginacceptscorrectpasswordandrejectsunknownorincorrectcredentials",
+      "src_test_java_contabilidade_saas_demo_auth_authenticationintegrationtests_authenticationintegrationtests_merequirescookieandrejectsinvalidcookie",
+      "src_test_java_contabilidade_saas_demo_auth_authenticationintegrationtests_authenticationintegrationtests_mereturnsnotfoundforvalidtokenwithmissinguser",
+      "src_test_java_contabilidade_saas_demo_auth_authenticationintegrationtests_authenticationintegrationtests_mereturnsonlypublicuserfieldsforvalidcookie",
       "src_test_java_contabilidade_saas_demo_auth_authenticationintegrationtests_authenticationintegrationtests_registerrejectsduplicateemailandinvalidpayload",
       "src_test_java_contabilidade_saas_demo_demoapplicationtests",
       "src_test_java_contabilidade_saas_demo_demoapplicationtests_demoapplicationtests",
@@ -77,7 +82,7 @@
       "src_main_java_contabilidade_saas_demo_auth_exception_invalidcredentialsexception_invalidcredentialsexception_invalidcredentialsexception",
       "src_main_java_contabilidade_saas_demo_auth_service_authservice_authservice_createauthresponse",
       "src_main_java_contabilidade_saas_demo_auth_service_authservice_authservice_login",
-      "src_main_java_contabilidade_saas_demo_security_jwtservice_jwtservice_generatetoken",
+      "src_main_java_contabilidade_saas_demo_auth_service_authservice_authservice_me",
       "src_main_java_contabilidade_saas_demo_user_entity_user",
       "src_main_java_contabilidade_saas_demo_user_entity_user_user",
       "src_main_java_contabilidade_saas_demo_user_entity_user_user_getemail",
@@ -92,12 +97,13 @@
       "zoneoffset"
     ],
     "3": [
+      "cookie",
       "httpheaders",
+      "jakarta_servlet_http_httpservletrequest",
       "org_springframework_http_responsecookie",
       "org_springframework_security_web_csrf_csrftoken",
       "org_springframework_web_bind_annotation_getmapping",
       "org_springframework_web_bind_annotation_postmapping",
-      "org_springframework_web_bind_annotation_requestmapping",
       "org_springframework_web_bind_annotation_restcontroller",
       "requestbody",
       "src_main_java_contabilidade_saas_demo_auth_controller_authcontroller",
@@ -105,6 +111,7 @@
       "src_main_java_contabilidade_saas_demo_auth_controller_authcontroller_authcontroller_authcontroller",
       "src_main_java_contabilidade_saas_demo_auth_controller_authcontroller_authcontroller_csrf",
       "src_main_java_contabilidade_saas_demo_auth_controller_authcontroller_authcontroller_login",
+      "src_main_java_contabilidade_saas_demo_auth_controller_authcontroller_authcontroller_me",
       "src_main_java_contabilidade_saas_demo_auth_controller_authcontroller_authcontroller_register",
       "src_main_java_contabilidade_saas_demo_auth_controller_authcontroller_authcontroller_tokencookie",
       "src_main_java_contabilidade_saas_demo_auth_dto_apimessage",
@@ -146,13 +153,13 @@
       "ioexception",
       "jakarta_servlet_filterchain",
       "jakarta_servlet_http_cookie",
-      "jakarta_servlet_http_httpservletrequest",
       "jakarta_servlet_http_httpservletresponse",
       "org_springframework_stereotype_component",
       "org_springframework_web_filter_onceperrequestfilter",
       "override",
       "securitycontextholder",
       "servletexception",
+      "src_main_java_contabilidade_saas_demo_auth_service_authservice_authservice_findtoken",
       "src_main_java_contabilidade_saas_demo_security_jwtauthenticationfilter",
       "src_main_java_contabilidade_saas_demo_security_jwtauthenticationfilter_jwtauthenticationfilter",
       "src_main_java_contabilidade_saas_demo_security_jwtauthenticationfilter_jwtauthenticationfilter_dofilterinternal",
@@ -180,7 +187,11 @@
       "src_main_java_contabilidade_saas_demo_auth_exception_globalexceptionhandler_globalexceptionhandler_handleinvalidcredentials",
       "src_main_java_contabilidade_saas_demo_auth_exception_globalexceptionhandler_globalexceptionhandler_handleunexpected",
       "src_main_java_contabilidade_saas_demo_auth_exception_globalexceptionhandler_globalexceptionhandler_handleuseralreadyexists",
-      "src_main_java_contabilidade_saas_demo_auth_exception_globalexceptionhandler_globalexceptionhandler_handlevalidation"
+      "src_main_java_contabilidade_saas_demo_auth_exception_globalexceptionhandler_globalexceptionhandler_handleusernotfound",
+      "src_main_java_contabilidade_saas_demo_auth_exception_globalexceptionhandler_globalexceptionhandler_handlevalidation",
+      "src_main_java_contabilidade_saas_demo_auth_exception_usernotfoundexception",
+      "src_main_java_contabilidade_saas_demo_auth_exception_usernotfoundexception_usernotfoundexception",
+      "src_main_java_contabilidade_saas_demo_auth_exception_usernotfoundexception_usernotfoundexception_usernotfoundexception"
     ],
     "7": [
       "mvnw",
@@ -203,49 +214,113 @@
     ],
     "9": [
       "pkg_contabilidade_saas_demo"
+    ],
+    "10": [
+      "docs_task_authentication",
+      "docs_task_authentication_10_jwtservice",
+      "docs_task_authentication_11_authservice_register",
+      "docs_task_authentication_12_authservice_login",
+      "docs_task_authentication_13_authcontroller",
+      "docs_task_authentication_14_tratamento_global_de_exceções",
+      "docs_task_authentication_15_spring_security",
+      "docs_task_authentication_16_configuração_cors_react_localhost_3000",
+      "docs_task_authentication_17_integração_com_react",
+      "docs_task_authentication_18_configurações_de_ambiente",
+      "docs_task_authentication_19_testes_obrigatórios",
+      "docs_task_authentication_1_objetivo",
+      "docs_task_authentication_20_critérios_de_aceite",
+      "docs_task_authentication_21_regras_de_implementação_para_o_agente_codex",
+      "docs_task_authentication_22_fluxo_final_esperado",
+      "docs_task_authentication_23_instrução_final",
+      "docs_task_authentication_2_ambiente_de_desenvolvimento",
+      "docs_task_authentication_4_estrutura_de_pastas_desejada",
+      "docs_task_authentication_5_dependências_necessárias",
+      "docs_task_authentication_6_entity_user",
+      "docs_task_authentication_7_dtos_e_validação",
+      "docs_task_authentication_8_userrepository",
+      "docs_task_authentication_9_passwordencoder",
+      "docs_task_authentication_apimessage",
+      "docs_task_authentication_apiresponse",
+      "docs_task_authentication_authresponse",
+      "docs_task_authentication_comparar_senha",
+      "docs_task_authentication_configurações",
+      "docs_task_authentication_cors_e_integração",
+      "docs_task_authentication_criar_hash",
+      "docs_task_authentication_generatetoken_uuid_userid",
+      "docs_task_authentication_login",
+      "docs_task_authentication_login_691",
+      "docs_task_authentication_loginrequest",
+      "docs_task_authentication_observação_sobre_cookies_em_desenvolvimento",
+      "docs_task_authentication_plano_de_implementação_autenticação_com_spring_boot",
+      "docs_task_authentication_post_auth_login",
+      "docs_task_authentication_post_auth_register",
+      "docs_task_authentication_register",
+      "docs_task_authentication_registerrequest",
+      "docs_task_authentication_registro",
+      "docs_task_authentication_userresponse"
+    ],
+    "11": [
+      "docs_task_authentication_3_arquitetura_obrigatória",
+      "docs_task_authentication_config",
+      "docs_task_authentication_controller",
+      "docs_task_authentication_entity",
+      "docs_task_authentication_repository",
+      "docs_task_authentication_service",
+      "docs_task_authentication_utils_services_auxiliares"
+    ],
+    "12": [
+      "agents"
     ]
   },
   "cohesion": {
-    "0": 0.10574712643678161,
+    "0": 0.09243697478991597,
     "1": 0.10837438423645321,
-    "2": 0.1076923076923077,
-    "3": 0.13043478260869565,
+    "2": 0.11692307692307692,
+    "3": 0.12615384615384614,
     "4": 0.1225296442687747,
-    "5": 0.1568627450980392,
-    "6": 0.28104575163398693,
+    "5": 0.1503267973856209,
+    "6": 0.22077922077922077,
     "7": 0.37777777777777777,
     "8": 0.5,
-    "9": 1.0
+    "9": 1.0,
+    "10": 0.047619047619047616,
+    "11": 0.2857142857142857,
+    "12": 1.0
   },
   "gods": [
+    {
+      "id": "docs_task_authentication_plano_de_implementação_autenticação_com_spring_boot",
+      "label": "PLANO DE IMPLEMENTAÇÃO — AUTENTICAÇÃO COM SPRING BOOT",
+      "degree": 24
+    },
     {
       "id": "src_main_java_contabilidade_saas_demo_user_entity_user_user",
       "label": "User",
       "degree": 16
     },
     {
-      "id": "src_main_java_contabilidade_saas_demo_auth_service_authservice_authservice",
-      "label": "AuthService",
-      "degree": 12
-    },
-    {
       "id": "src_test_java_contabilidade_saas_demo_auth_authenticationintegrationtests_authenticationintegrationtests",
       "label": "AuthenticationIntegrationTests",
-      "degree": 11
+      "degree": 15
+    },
+    {
+      "id": "src_main_java_contabilidade_saas_demo_auth_service_authservice_authservice",
+      "label": "AuthService",
+      "degree": 14
     },
     {
       "id": "src_main_java_contabilidade_saas_demo_security_jwtservice_jwtservice",
       "label": "JwtService",
-      "degree": 11
-    },
-    {
-      "id": "src_main_java_contabilidade_saas_demo_user_repository_userrepository_userrepository",
-      "label": "UserRepository",
-      "degree": 10
+      "degree": 13
     },
     {
       "id": "src_main_java_contabilidade_saas_demo_auth_exception_globalexceptionhandler_globalexceptionhandler",
       "label": "GlobalExceptionHandler",
+      "degree": 12
+    },
+    {
+      "id": "src_main_java_contabilidade_saas_demo_user_repository_userrepository_userrepository",
+      "label": "UserRepository",
       "degree": 10
     },
     {
@@ -262,14 +337,31 @@
       "id": "src_main_java_contabilidade_saas_demo_security_jwtauthenticationfilter_jwtauthenticationfilter",
       "label": "JwtAuthenticationFilter",
       "degree": 9
-    },
-    {
-      "id": "src_main_java_contabilidade_saas_demo_auth_dto_loginrequest_loginrequest",
-      "label": "LoginRequest",
-      "degree": 7
     }
   ],
   "surprises": [
+    {
+      "source": "14. Tratamento global de exceções",
+      "target": "GlobalExceptionHandler",
+      "source_files": [
+        "DOCS/TASK-AUTHENTICATION.md",
+        "src/main/java/contabilidade/saas/demo/auth/exception/GlobalExceptionHandler.java"
+      ],
+      "confidence": "INFERRED",
+      "relation": "references",
+      "why": "inferred connection - not explicitly stated in source; crosses file types (code ↔ doc); connects across different repos/directories; bridges separate communities; peripheral node `14. Tratamento global de exceções` unexpectedly reaches hub `GlobalExceptionHandler`"
+    },
+    {
+      "source": "AuthenticationIntegrationTests",
+      "target": "JwtService",
+      "source_files": [
+        "src/test/java/contabilidade/saas/demo/auth/AuthenticationIntegrationTests.java",
+        "src/main/java/contabilidade/saas/demo/security/JwtService.java"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "bridges separate communities"
+    },
     {
       "source": "AuthenticationIntegrationTests",
       "target": "UserRepository",
@@ -302,55 +394,33 @@
       "confidence": "EXTRACTED",
       "relation": "references",
       "why": "bridges separate communities"
-    },
-    {
-      "source": "UserRepository",
-      "target": "User",
-      "source_files": [
-        "src/main/java/contabilidade/saas/demo/user/repository/UserRepository.java",
-        "src/main/java/contabilidade/saas/demo/user/entity/User.java"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "references",
-      "why": "bridges separate communities"
-    },
-    {
-      "source": "AuthService",
-      "target": "JwtService",
-      "source_files": [
-        "src/main/java/contabilidade/saas/demo/auth/service/AuthService.java",
-        "src/main/java/contabilidade/saas/demo/security/JwtService.java"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "references",
-      "why": "cross-file semantic connection"
     }
   ],
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `User` connect `User` to `AuthenticationIntegrationTests.java`, `AuthService.java`?",
-      "why": "High betweenness centrality (0.101) - this node is a cross-community bridge."
+      "question": "Why does `PLANO DE IMPLEMENTAÇÃO — AUTENTICAÇÃO COM SPRING BOOT` connect `PLANO DE IMPLEMENTAÇÃO — AUTENTICAÇÃO COM SPRING BOOT` to `3. Arquitetura obrigatória`?",
+      "why": "High betweenness centrality (0.320) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `JwtService` connect `AuthService.java` to `User`, `JwtAuthenticationFilter.java`?",
-      "why": "High betweenness centrality (0.097) - this node is a cross-community bridge."
+      "question": "Why does `GlobalExceptionHandler` connect `GlobalExceptionHandler.java` to `PLANO DE IMPLEMENTAÇÃO — AUTENTICAÇÃO COM SPRING BOOT`?",
+      "why": "High betweenness centrality (0.298) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `JwtAuthenticationFilter` connect `JwtAuthenticationFilter.java` to `AuthService.java`, `SecurityConfig.java`?",
-      "why": "High betweenness centrality (0.091) - this node is a cross-community bridge."
+      "question": "Why does `14. Tratamento global de exceções` connect `PLANO DE IMPLEMENTAÇÃO — AUTENTICAÇÃO COM SPRING BOOT` to `GlobalExceptionHandler.java`?",
+      "why": "High betweenness centrality (0.290) - this node is a cross-community bridge."
     },
     {
       "type": "isolated_nodes",
-      "question": "What connects `contabilidade.saas:demo` to the rest of the system?",
-      "why": "1 weakly-connected nodes found - possible documentation gaps or missing edges."
+      "question": "What connects `11. AuthService — REGISTER`, `12. AuthService — LOGIN`, `15. Spring Security` to the rest of the system?",
+      "why": "39 weakly-connected nodes found - possible documentation gaps or missing edges."
     },
     {
       "type": "low_cohesion",
       "question": "Should `AuthenticationIntegrationTests.java` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.10574712643678161 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.09243697478991597 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
@@ -360,7 +430,7 @@
     {
       "type": "low_cohesion",
       "question": "Should `User` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.1076923076923077 - nodes in this community are weakly interconnected."
+      "why": "Cohesion score 0.11692307692307692 - nodes in this community are weakly interconnected."
     }
   ]
 }

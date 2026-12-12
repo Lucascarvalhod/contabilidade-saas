@@ -16,15 +16,16 @@
 2. Stack tecnológica
    Utilizar como padrão:
 - Java 21.
-- Spring Boot.
+- Spring Boot 4.2.x, conforme o `pom.xml` atual.
 - Spring Web para APIs REST.
 - Spring Security para autenticação e autorização.
 - Spring Data JPA e Hibernate para persistência.
 - PostgreSQL como banco de dados.
+- H2 apenas para testes de integração.
+- Flyway para migrations versionadas.
 - Maven para gerenciamento de dependências e build.
 - Bean Validation (jakarta.validation) para validação de entradas.
-- SDK oficial do Stripe para integrações de pagamento, quando
-  necessário.
+- JJWT para geração e validação de JWT HS256.
 - Docker e Docker Compose para execução local dos serviços de
   infraestrutura.
   Não adicionar bibliotecas alternativas para resolver responsabilidades
@@ -36,35 +37,56 @@ Prefira bibliotecas oficiais e mantidas. 4. Não atualize versões ou
 substitua bibliotecas sem necessidade relacionada à task.
 3. Arquitetura e organização do código
    Adotar organização por domínio/funcionalidade, mantendo
-   responsabilidades separadas. A estrutura inicial de referência é:
-   src/main/java/com/example/api/
-   ├── config/
-   │   ├── SecurityConfig.java
-   │   ├── CorsConfig.java
-   │   └── StripeConfig.java
-   ├── security/
-   │   ├── JwtService.java
-   │   ├── JwtAuthenticationFilter.java
-   │   └── CustomUserDetailsService.java
+   responsabilidades separadas. A estrutura atual do projeto é:
+   src/main/java/contabilidade/saas/demo/
+   ├── DemoApplication.java
    ├── auth/
    │   ├── controller/
-   │   ├── service/
-   │   └── dto/
-   ├── user/
-   │   ├── controller/
-   │   ├── entity/
-   │   ├── repository/
-   │   ├── service/
-   │   └── dto/
-   ├── payment/
-   │   ├── controller/
-   │   ├── service/
-   │   ├── repository/
-   │   ├── entity/
-   │   └── gateway/
-   └── webhook/
-   ├── controller/
-   └── service/
+   │   │   └── AuthController.java
+   │   ├── dto/
+   │   │   ├── ApiMessage.java
+   │   │   ├── ApiResponse.java
+   │   │   ├── AuthResponse.java
+   │   │   ├── LoginRequest.java
+   │   │   ├── RegisterRequest.java
+   │   │   └── UserResponse.java
+   │   ├── exception/
+   │   │   ├── GlobalExceptionHandler.java
+   │   │   ├── InvalidCredentialsException.java
+   │   │   ├── UserAlreadyExistsException.java
+   │   │   └── UserNotFoundException.java
+   │   └── service/
+   │       └── AuthService.java
+   ├── config/
+   │   ├── CorsConfig.java
+   │   └── SecurityConfig.java
+   ├── security/
+   │   ├── JwtAuthenticationFilter.java
+   │   └── JwtService.java
+   └── user/
+       ├── entity/
+       │   └── User.java
+       └── repository/
+           └── UserRepository.java
+
+   src/main/resources/
+   ├── application.properties
+   ├── application-dev.properties
+   ├── application-prod.properties
+   └── db/migration/
+       └── V1__create_users.sql
+
+   src/test/java/contabilidade/saas/demo/
+   ├── DemoApplicationTests.java
+   └── auth/
+       └── AuthenticationIntegrationTests.java
+
+   src/test/resources/
+   └── application.properties
+
+   A entidade `User` pertence ao domínio `user`. A autenticação
+   pertence ao domínio `auth`; `JwtService` e `JwtAuthenticationFilter`
+   são componentes transversais do pacote `security`.
    A estrutura pode evoluir conforme o domínio crescer, mas sem misturar
    responsabilidades.
    3.1 Responsabilidade das camadas
@@ -83,8 +105,6 @@ substitua bibliotecas sem necessidade relacionada à task.
 - Config: concentra configurações de infraestrutura e frameworks.
 - Security: contém componentes transversais de autenticação e
   autorização.
-- Gateway/Client: encapsula comunicação com serviços externos,
-  como Stripe.
   3.2 Dependências entre camadas
   Fluxo esperado:
   HTTP Request
@@ -171,9 +191,6 @@ substitua bibliotecas sem necessidade relacionada à task.
   sem justificativa.
 - Considere concorrência e atualizações simultâneas em operações
   críticas.
-- Para saldos, estoque, pagamentos ou transferências, use mecanismos
-  de consistência adequados, como locks, versionamento otimista ou
-  operações atômicas, conforme o caso.
 - Não presuma que uma sequência de leituras e gravações é segura
   contra concorrência.
 7. Segurança obrigatória
@@ -184,7 +201,7 @@ substitua bibliotecas sem necessidade relacionada à task.
 - Configurar regras de acesso explicitamente em SecurityConfig por
   meio de SecurityFilterChain.
 - Proteger todas as rotas por padrão; liberar somente endpoints
-  públicos necessários, como login, cadastro e webhooks.
+  públicos necessários, como login e cadastro.
 - Separar autenticação (identificar o usuário) de autorização
   (verificar o que ele pode fazer).
 - Validar permissões no back-end. Nunca confiar em permissões enviadas
@@ -264,36 +281,10 @@ substitua bibliotecas sem necessidade relacionada à task.
 - Não usar valores secretos padrão em produção.
 - Não imprimir segredos nos logs ou mensagens de erro.
 - Separar configurações por ambiente sem duplicar regras de negócio.
-8. Integração com Stripe e webhooks
-   Quando houver integração Stripe:
-- Encapsular chamadas externas em um componente de gateway/client ou
-  serviço de integração.
-- Manter chaves da API e segredo do webhook em variáveis de ambiente.
-- Validar a assinatura de cada webhook com o segredo apropriado e o
-  corpo original da requisição.
-- Não confiar apenas no conteúdo JSON recebido.
-- Não processar eventos sem assinatura válida.
-- Implementar idempotência: o mesmo evento não pode produzir efeitos
-  de negócio duplicados.
-- Persistir IDs dos eventos processados com constraint única no banco;
-  não depender apenas de estruturas em memória.
-- Tratar reenvios, eventos fora de ordem, falhas temporárias e
-  timeouts.
-- Responder rapidamente ao webhook e executar trabalho demorado de
-  forma apropriada, quando necessário.
-- Não considerar o retorno do front-end como confirmação de pagamento.
-- Confirmar o estado do pagamento por meio de eventos/verificações
-  confiáveis do Stripe.
-- Não armazenar dados completos de cartão.
-- Não manter uma transação de banco aberta durante uma chamada externa
-  sem necessidade.
-- Testar assinatura inválida, evento duplicado e falha de
-  processamento.
-9. Logging e tratamento de erros
+8. Logging e tratamento de erros
 - Usar o mecanismo de logging do projeto (por exemplo, SLF4J).
 - Registrar contexto suficiente para diagnóstico, sem dados sensíveis.
-- Nunca registrar senhas, tokens completos, cookies, chaves ou dados
-  de cartão.
+- Nunca registrar senhas, tokens completos, cookies ou chaves.
 - Tratar exceções esperadas de negócio de forma explícita.
 - Centralizar a tradução de exceções para respostas HTTP.
 - Não revelar stack trace ou detalhes de infraestrutura ao cliente.
@@ -301,7 +292,7 @@ substitua bibliotecas sem necessidade relacionada à task.
     200.
 - Registrar falhas inesperadas com contexto e preservar a causa
   original.
-10. Testes obrigatórios
+9. Testes obrigatórios
     Toda task deve incluir ou atualizar testes proporcionais ao
     comportamento alterado.
 - Testes unitários para regras de negócio relevantes dos Services.
@@ -315,8 +306,6 @@ substitua bibliotecas sem necessidade relacionada à task.
   inválido e ausência de token.
 - Testes de cookies e CSRF quando o fluxo utilizar autenticação
   baseada em cookies.
-- Testes de webhook: assinatura inválida, evento válido e evento
-  duplicado.
 - Não enfraquecer ou remover testes para fazer a build passar.
 - Não mockar tudo: use testes de integração quando for importante
   verificar a integração real entre componentes.
@@ -324,29 +313,7 @@ substitua bibliotecas sem necessidade relacionada à task.
   mvn test quando viável. 3. Execute mvn package ou o comando de build
   adotado pelo projeto. 4. Corrija regressões introduzidas pela task. 5.
   Informe claramente o que foi executado e o que não pôde ser verificado.
-11. Banco de dados e operações financeiras
-    Se o domínio envolver contas, saldos, depósitos, saques ou
-    transferências:
-- Representar valores monetários com BigDecimal.
-- Definir escala e política de arredondamento explicitamente.
-- Nunca usar double para dinheiro.
-- Validar valor positivo e demais limites de negócio.
-- Garantir atomicidade das operações com transações.
-- Impedir saldo negativo quando essa for uma regra do domínio.
-- Proteger contra duas operações concorrentes que tentem consumir o
-  mesmo saldo.
-- Registrar movimentações em um histórico imutável ou auditável.
-- Não alterar o histórico para simular uma nova movimentação;
-  registrar uma operação compensatória.
-- Garantir que débito e crédito de uma transferência sejam confirmados
-  juntos ou revertidos juntos.
-- Implementar idempotência em operações que possam ser repetidas por
-  retry.
-- Não confiar em saldo, titularidade ou valor calculado enviados pelo
-  cliente.
-- Definir e testar invariantes do domínio antes de implementar o
-  fluxo.
-12. Convenções de código
+10. Convenções de código
 - Seguir convenções Java: classes em PascalCase, métodos e atributos
   em camelCase, constantes em UPPER_SNAKE_CASE.
 - Nomear classes pelo papel que desempenham: AuthService,
@@ -363,7 +330,7 @@ substitua bibliotecas sem necessidade relacionada à task.
 - Não adicionar comentários que apenas repitam o código.
 - Não usar Lombok automaticamente. Se já estiver adotado, respeitar os
   padrões existentes e evitar ocultar comportamentos importantes.
-13. Processo obrigatório para cada task
+11. Processo obrigatório para cada task
     Antes de alterar o código:
 1. Leia este AGENTS.md e os arquivos relevantes.
 2. Identifique o fluxo atual e as camadas envolvidas.
@@ -387,10 +354,10 @@ substitua bibliotecas sem necessidade relacionada à task.
 3. Quais decisões arquiteturais foram tomadas.
 4. Quais testes e comandos foram executados e seus resultados.
 5. Quais limitações, riscos ou tarefas pendentes permanecem.
-14. Checklist de revisão
+12. Checklist de revisão
     Antes de considerar qualquer task concluída, confirme:
 - [ ] A implementação respeita a arquitetura Controller → Service →
-  Repository/Gateway.
+  Repository.
 - [ ] As regras de negócio estão na camada Service/domínio, não no
   Controller.
 - [ ] DTOs são usados na entrada e saída da API.
@@ -403,14 +370,12 @@ substitua bibliotecas sem necessidade relacionada à task.
 - [ ] Cookies possuem atributos seguros e CSRF foi considerado.
 - [ ] Senhas são armazenadas com hash seguro.
 - [ ] CORS permite somente origens necessárias.
-- [ ] Webhooks validam assinatura e são idempotentes, quando
-  aplicável.
 - [ ] Logs e erros não expõem informações sensíveis.
 - [ ] Testes relevantes foram criados ou atualizados.
 - [ ] Build e testes foram executados ou as limitações foram
   informadas.
 - [ ] Nenhuma dependência ou abstração desnecessária foi introduzida.
-15. Regra final
+13. Regra final
     O agente deve priorizar, nesta ordem:
 1. Segurança e integridade dos dados.
 2. Correção das regras de negócio.

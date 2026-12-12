@@ -18,10 +18,10 @@
     "semantic_hash": "770a14ac232541a853304b76cc4548da"
   },
   "src/main/java/contabilidade/saas/demo/auth/controller/AuthController.java": {
-    "mtime": 1796004469.8366222,
-    "seen": 1796396004.4642274,
-    "ast_hash": "6faa8e5809f0bb224627d5bb6a0d1e7b",
-    "semantic_hash": "6faa8e5809f0bb224627d5bb6a0d1e7b"
+    "mtime": 1796444626.863355,
+    "seen": 1797091391.7041495,
+    "ast_hash": "cf195c8014788c271e5ff86e02894bb4",
+    "semantic_hash": ""
   },
   "src/main/java/contabilidade/saas/demo/auth/dto/ApiMessage.java": {
     "mtime": 1796004361.2718627,
@@ -60,10 +60,10 @@
     "semantic_hash": "49e213b838fd49082e16ac557ae92de0"
   },
   "src/main/java/contabilidade/saas/demo/auth/exception/GlobalExceptionHandler.java": {
-    "mtime": 1796004470.1486208,
-    "seen": 1796396004.4642417,
-    "ast_hash": "4bb600bffb2cc0619718501ece2bdebc",
-    "semantic_hash": "4bb600bffb2cc0619718501ece2bdebc"
+    "mtime": 1796444626.8643456,
+    "seen": 1797091391.7057729,
+    "ast_hash": "13100ad35babdac6993dadbbf99a0566",
+    "semantic_hash": ""
   },
   "src/main/java/contabilidade/saas/demo/auth/exception/InvalidCredentialsException.java": {
     "mtime": 1796004362.084681,
@@ -78,14 +78,14 @@
     "semantic_hash": "5e59a75239e0dab08d97361772aee6bf"
   },
   "src/main/java/contabilidade/saas/demo/auth/service/AuthService.java": {
-    "mtime": 1796004404.5292957,
-    "seen": 1796396004.4642484,
-    "ast_hash": "46ebc41fd2628003c2b8fd11c5db5a3a",
-    "semantic_hash": "46ebc41fd2628003c2b8fd11c5db5a3a"
+    "mtime": 1796444626.8663456,
+    "seen": 1797091391.7063105,
+    "ast_hash": "e93fd4870f02be8b029a4b7b4bd2e7ba",
+    "semantic_hash": ""
   },
   "src/main/java/contabilidade/saas/demo/config/CorsConfig.java": {
-    "mtime": 1796098773.681,
-    "seen": 1796396004.4642503,
+    "mtime": 1796933239.331,
+    "seen": 1797091391.706314,
     "ast_hash": "6b51cd6fa403b9f753557a700121073a",
     "semantic_hash": "6b51cd6fa403b9f753557a700121073a"
   },
@@ -126,9 +126,33 @@
     "semantic_hash": "cc8f74a83c2fceb2030aae22465cfb5d"
   },
   "src/test/java/contabilidade/saas/demo/auth/AuthenticationIntegrationTests.java": {
-    "mtime": 1796005455.6830592,
-    "seen": 1796396004.4642642,
-    "ast_hash": "4a11748cfd6eef1e0f010f72f53ace29",
-    "semantic_hash": "4a11748cfd6eef1e0f010f72f53ace29"
+    "mtime": 1796933239.643,
+    "seen": 1797091391.7078788,
+    "ast_hash": "8a18dc6ff64d61195cf814bdbfeddfe1",
+    "semantic_hash": ""
+  },
+  "src/main/java/contabilidade/saas/demo/auth/exception/UserNotFoundException.java": {
+    "mtime": 1796444626.8653462,
+    "seen": 1797091391.7063062,
+    "ast_hash": "af5338641e705cf722617e5f410f8b01",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1795832499.173,
+    "seen": 1797091391.707882,
+    "ast_hash": "20af64f476f2c2a0d2136a0722fd0194",
+    "semantic_hash": ""
+  },
+  "DOCS/TASK-AUTHENTICATION.md": {
+    "mtime": 1796004054.888,
+    "seen": 1797091391.7078846,
+    "ast_hash": "bff45dfd4a56ace8765f30f349a606e6",
+    "semantic_hash": ""
+  },
+  "docker-compose.yml": {
+    "mtime": 1797008033.6466994,
+    "seen": 1797091391.7078867,
+    "ast_hash": "3d3dc953b738ee9f6aacf7bf6ff05a89",
+    "semantic_hash": ""
   }
 }
