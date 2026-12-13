@@ -13,7 +13,8 @@ target/
 .springBeans
 .sts4-cache
 .env
-DOCS
+DOCS/*
+!DOCS/TASK-DASHBOARD-GASTOS.md
 
 ### IntelliJ IDEA ###
 .idea

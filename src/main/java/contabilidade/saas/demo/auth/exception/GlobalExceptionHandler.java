@@ -1,5 +1,8 @@
 package contabilidade.saas.demo.auth.exception;
 
+import contabilidade.saas.demo.expense.exception.ExpenseNotFoundException;
+import contabilidade.saas.demo.expense.exception.InvalidExpensePeriodException;
+import contabilidade.saas.demo.expense.exception.InvalidExpenseCategoryException;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -11,6 +14,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -43,6 +48,26 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     ResponseEntity<ApiError> handleDataIntegrityViolation(DataIntegrityViolationException exception) {
         return error(HttpStatus.CONFLICT, "Request conflicts with existing data", Map.of());
+    }
+
+    @ExceptionHandler(ExpenseNotFoundException.class)
+    ResponseEntity<ApiError> handleExpenseNotFound(ExpenseNotFoundException exception) {
+        return error(HttpStatus.NOT_FOUND, exception.getMessage(), Map.of());
+    }
+
+    @ExceptionHandler(InvalidExpensePeriodException.class)
+    ResponseEntity<ApiError> handleInvalidExpensePeriod(InvalidExpensePeriodException exception) {
+        return error(HttpStatus.BAD_REQUEST, exception.getMessage(), Map.of());
+    }
+
+    @ExceptionHandler(InvalidExpenseCategoryException.class)
+    ResponseEntity<ApiError> handleInvalidExpenseCategory(InvalidExpenseCategoryException exception) {
+        return error(HttpStatus.BAD_REQUEST, exception.getMessage(), Map.of());
+    }
+
+    @ExceptionHandler({MethodArgumentTypeMismatchException.class, HttpMessageNotReadableException.class})
+    ResponseEntity<ApiError> handleMalformedRequest(Exception exception) {
+        return error(HttpStatus.BAD_REQUEST, "Request contains an invalid value", Map.of());
     }
 
     @ExceptionHandler(Exception.class)
