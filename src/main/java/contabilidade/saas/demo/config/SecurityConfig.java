@@ -1,5 +1,6 @@
 package contabilidade.saas.demo.config;
 
+import contabilidade.saas.demo.security.CsrfAccessDeniedHandler;
 import contabilidade.saas.demo.security.JwtAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -12,7 +13,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
-import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.http.HttpStatus;
 
 @Configuration
@@ -21,13 +21,10 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, JwtAuthenticationFilter jwtAuthenticationFilter)
             throws Exception {
-        CookieCsrfTokenRepository csrfTokenRepository = CookieCsrfTokenRepository.withHttpOnlyFalse();
-        csrfTokenRepository.setCookiePath("/");
-
         return http
                 .cors(cors -> {})
                 .csrf(csrf -> csrf
-                        .csrfTokenRepository(csrfTokenRepository)
+                        .spa()
                         // Public endpoints do not rely on an existing authenticated cookie.
                         .ignoringRequestMatchers("/auth/register", "/auth/login"))
                 .httpBasic(AbstractHttpConfigurer::disable)
@@ -38,6 +35,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/auth/csrf").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(exceptions -> exceptions
+                        .accessDeniedHandler(new CsrfAccessDeniedHandler())
                         .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();

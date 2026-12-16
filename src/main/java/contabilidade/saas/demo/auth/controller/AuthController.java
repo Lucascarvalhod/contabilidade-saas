@@ -52,6 +52,7 @@ public class AuthController {
 
     @GetMapping("/auth/csrf")
     public ApiMessage csrf(CsrfToken csrfToken) {
+        csrfToken.getToken();
         return new ApiMessage("CSRF token issued");
     }
 

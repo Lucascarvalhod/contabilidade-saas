@@ -5,7 +5,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
 import contabilidade.saas.demo.expense.entity.Expense;
 import contabilidade.saas.demo.expense.entity.ExpenseCategory;
 import contabilidade.saas.demo.expense.repository.ExpenseRepository;
@@ -93,4 +92,34 @@ class ExpenseIntegrationTests {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalElements").value(1));
     }
+
+    @Test
+    void rejectsExpensePostWhenCsrfTokenIsMissingInvalidOrUsesWrongHeader() throws Exception {
+        User user = userRepository.save(new User("Lucas", "lucas@example.com", "hash"));
+        String token = jwtService.generateToken(user.getId());
+        String payload =
+                "{\"category\":\"Lazer\",\"description\":\"Cinema\",\"amount\":30,\"expenseDate\":\"2026-05-20\"}";
+
+        mockMvc.perform(post("/api/expenses")
+                        .cookie(new jakarta.servlet.http.Cookie("token", token))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payload))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(post("/api/expenses")
+                        .cookie(new jakarta.servlet.http.Cookie("token", token))
+                        .cookie(new jakarta.servlet.http.Cookie("XSRF-TOKEN", "csrf-cookie-token"))
+                        .header("X-XSRF-TOKEN", "invalid-header-token")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payload))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(post("/api/expenses")
+                        .cookie(new jakarta.servlet.http.Cookie("token", token))
+                        .header("X-CSRF-TOKEN", "csrf-token-in-wrong-header")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payload))
+                .andExpect(status().isForbidden());
+    }
+
 }

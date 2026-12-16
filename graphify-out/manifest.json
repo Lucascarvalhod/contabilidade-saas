@@ -60,9 +60,9 @@
     "semantic_hash": "49e213b838fd49082e16ac557ae92de0"
   },
   "src/main/java/contabilidade/saas/demo/auth/exception/GlobalExceptionHandler.java": {
-    "mtime": 1796444626.8643456,
-    "seen": 1797091391.7057729,
-    "ast_hash": "13100ad35babdac6993dadbbf99a0566",
+    "mtime": 1797099434.8784943,
+    "seen": 1797211608.95903,
+    "ast_hash": "5c8065916052e8bc278c847e2d4d3d2b",
     "semantic_hash": ""
   },
   "src/main/java/contabilidade/saas/demo/auth/exception/InvalidCredentialsException.java": {
@@ -138,21 +138,93 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1795832499.173,
-    "seen": 1797091391.707882,
-    "ast_hash": "20af64f476f2c2a0d2136a0722fd0194",
-    "semantic_hash": ""
-  },
-  "DOCS/TASK-AUTHENTICATION.md": {
-    "mtime": 1796004054.888,
-    "seen": 1797091391.7078846,
-    "ast_hash": "bff45dfd4a56ace8765f30f349a606e6",
+    "mtime": 1797093092.1101863,
+    "seen": 1797211608.9621265,
+    "ast_hash": "72df1d9c32e36f328f1dce9213d13bb4",
     "semantic_hash": ""
   },
   "docker-compose.yml": {
     "mtime": 1797008033.6466994,
     "seen": 1797091391.7078867,
     "ast_hash": "3d3dc953b738ee9f6aacf7bf6ff05a89",
+    "semantic_hash": ""
+  },
+  "src/main/java/contabilidade/saas/demo/expense/controller/ExpenseController.java": {
+    "mtime": 1797099434.5564933,
+    "seen": 1797211608.9606023,
+    "ast_hash": "2622d83c46fd7317d6cccb091c2c93bf",
+    "semantic_hash": ""
+  },
+  "src/main/java/contabilidade/saas/demo/expense/dto/ExpenseDashboardResponse.java": {
+    "mtime": 1797099093.0232668,
+    "seen": 1797211608.9606054,
+    "ast_hash": "de4a7d57e0aeef5b38af874ff770d418",
+    "semantic_hash": ""
+  },
+  "src/main/java/contabilidade/saas/demo/expense/dto/ExpenseRequest.java": {
+    "mtime": 1797099354.423209,
+    "seen": 1797211608.960608,
+    "ast_hash": "6dcb78d2536880a9cdf6c27102e9e706",
+    "semantic_hash": ""
+  },
+  "src/main/java/contabilidade/saas/demo/expense/dto/ExpenseResponse.java": {
+    "mtime": 1797099092.643268,
+    "seen": 1797211608.9606185,
+    "ast_hash": "dc2035e419799738e697b0b57359bea5",
+    "semantic_hash": ""
+  },
+  "src/main/java/contabilidade/saas/demo/expense/entity/Expense.java": {
+    "mtime": 1797099091.765754,
+    "seen": 1797211608.960621,
+    "ast_hash": "5c79a088dc8f5de57d5ef565a793cced",
+    "semantic_hash": ""
+  },
+  "src/main/java/contabilidade/saas/demo/expense/entity/ExpenseCategory.java": {
+    "mtime": 1797099091.4357505,
+    "seen": 1797211608.960623,
+    "ast_hash": "cac499cc429443fc437c4256488ba055",
+    "semantic_hash": ""
+  },
+  "src/main/java/contabilidade/saas/demo/expense/exception/ExpenseNotFoundException.java": {
+    "mtime": 1797099093.5632687,
+    "seen": 1797211608.960625,
+    "ast_hash": "304c35a3bf5e49e229ce308463772385",
+    "semantic_hash": ""
+  },
+  "src/main/java/contabilidade/saas/demo/expense/exception/InvalidExpenseCategoryException.java": {
+    "mtime": 1797099433.9404926,
+    "seen": 1797211608.9606273,
+    "ast_hash": "46c96b36455ffa4c12a29a810e7df7c3",
+    "semantic_hash": ""
+  },
+  "src/main/java/contabilidade/saas/demo/expense/exception/InvalidExpensePeriodException.java": {
+    "mtime": 1797099093.8797843,
+    "seen": 1797211608.9606292,
+    "ast_hash": "337eaaf9bafa708cb23d2df6df922741",
+    "semantic_hash": ""
+  },
+  "src/main/java/contabilidade/saas/demo/expense/repository/ExpenseRepository.java": {
+    "mtime": 1797099144.647463,
+    "seen": 1797211608.9606316,
+    "ast_hash": "8cbccc9f1eb2078dc47e6c4172893c68",
+    "semantic_hash": ""
+  },
+  "src/main/java/contabilidade/saas/demo/expense/service/ExpenseService.java": {
+    "mtime": 1797099434.247492,
+    "seen": 1797211608.9606335,
+    "ast_hash": "e5861a699b7a08d3daa8d439d8ea04e9",
+    "semantic_hash": ""
+  },
+  "src/test/java/contabilidade/saas/demo/expense/ExpenseIntegrationTests.java": {
+    "mtime": 1797099258.7359953,
+    "seen": 1797211608.962123,
+    "ast_hash": "cbea49da65353779d034c52212b243aa",
+    "semantic_hash": ""
+  },
+  "DOCS/TASK-DASHBOARD-GASTOS.md": {
+    "mtime": 1797098548.4440277,
+    "seen": 1797211608.9621289,
+    "ast_hash": "72c863284bf44fedcae01dfc0ef98ae4",
     "semantic_hash": ""
   }
 }
