@@ -66,7 +66,7 @@ public class AuthController {
         return ResponseCookie.from("token", token)
                 .httpOnly(true)
                 .secure(secureCookie)
-                .sameSite("Lax")
+                .sameSite(secureCookie ? "None" : "Lax")
                 .path("/")
                 .maxAge(TOKEN_MAX_AGE)
                 .build();
