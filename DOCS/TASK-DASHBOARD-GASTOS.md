@@ -12,6 +12,8 @@
 
 - Gastos: `POST /api/expenses`, `GET /api/expenses` paginado e filtrável por período/categoria, `GET /api/expenses/{id}`, `PUT /api/expenses/{id}` e `DELETE /api/expenses/{id}`.
 - Proteger as rotas com a configuração existente. Como a autenticação usa cookie, manter CSRF habilitado e exigir token CSRF nas operações de escrita. Atualizar CORS somente se houver novas origens necessárias.
+- Antes de operações de escrita, a SPA deve chamar `GET /auth/csrf` com credenciais incluídas. A API retorna `{ "token": "..." }` e grava o cookie CSRF; enviar o token retornado no cabeçalho `X-XSRF-TOKEN` junto com `credentials: "include"` nas operações seguintes. O cookie CSRF é HttpOnly, portanto a SPA não deve tentar lê-lo via JavaScript.
+- Em produção, permitir a origem exata `https://dashboard-fullstack-uk19.vercel.app`. Como frontend e API estão em domínios diferentes, cookies cross-site exigem `SameSite=None; Secure`; ainda assim, validar no navegador se a política de cookies de terceiros permite o envio.
 - Validar os DTOs com Bean Validation; aplicar no service as regras que dependem do usuário ou do estado persistido. Usar os formatos de erro já centralizados em `GlobalExceptionHandler`.
 
 ## Dashboard e contrato do front-end
