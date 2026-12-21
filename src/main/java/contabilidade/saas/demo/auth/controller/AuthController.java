@@ -3,6 +3,7 @@ package contabilidade.saas.demo.auth.controller;
 import contabilidade.saas.demo.auth.dto.ApiMessage;
 import contabilidade.saas.demo.auth.dto.ApiResponse;
 import contabilidade.saas.demo.auth.dto.AuthResponse;
+import contabilidade.saas.demo.auth.dto.CsrfTokenResponse;
 import contabilidade.saas.demo.auth.dto.LoginRequest;
 import contabilidade.saas.demo.auth.dto.RegisterRequest;
 import contabilidade.saas.demo.auth.dto.UserResponse;
@@ -51,9 +52,8 @@ public class AuthController {
     }
 
     @GetMapping("/auth/csrf")
-    public ApiMessage csrf(CsrfToken csrfToken) {
-        csrfToken.getToken();
-        return new ApiMessage("CSRF token issued");
+    public CsrfTokenResponse csrf(CsrfToken csrfToken) {
+        return new CsrfTokenResponse(csrfToken.getToken());
     }
 
     @GetMapping({"/api/auth/me", "/auth/me"})

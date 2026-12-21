@@ -9,6 +9,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import contabilidade.saas.demo.expense.repository.ExpenseRepository;
 import contabilidade.saas.demo.auth.dto.LoginRequest;
 import contabilidade.saas.demo.auth.dto.RegisterRequest;
 import contabilidade.saas.demo.security.JwtService;
@@ -21,6 +22,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
 import tools.jackson.databind.ObjectMapper;
 import java.util.UUID;
 
@@ -40,8 +42,12 @@ class AuthenticationIntegrationTests {
     @Autowired
     private JwtService jwtService;
 
+    @Autowired
+    private ExpenseRepository expenseRepository;
+
     @BeforeEach
     void clearUsers() {
+        expenseRepository.deleteAll();
         userRepository.deleteAll();
     }
 
@@ -148,6 +154,39 @@ class AuthenticationIntegrationTests {
                         "Access-Control-Allow-Origin",
                         "https://dashboard-fullstack-x1kz.onrender.com"))
                 .andExpect(header().string("Access-Control-Allow-Credentials", "true"));
+    }
+
+    @Test
+    void csrfBootstrapReturnsUsableTokenForCrossOriginExpenseCreation() throws Exception {
+        String origin = "https://dashboard-fullstack-x1kz.onrender.com";
+        MvcResult csrfResult = mockMvc.perform(get("/auth/csrf")
+                        .header("Origin", origin))
+                .andExpect(status().isOk())
+                .andExpect(header().string(
+                        "Access-Control-Allow-Origin",
+                        origin))
+                .andExpect(jsonPath("$.token").isNotEmpty())
+                .andExpect(header().string("Set-Cookie", org.hamcrest.Matchers.containsString("XSRF-TOKEN=")))
+                .andReturn();
+
+        String csrfToken = objectMapper.readTree(csrfResult.getResponse().getContentAsString())
+                .get("token").asText();
+        jakarta.servlet.http.Cookie csrfCookie = csrfResult.getResponse().getCookie("XSRF-TOKEN");
+        assertThat(csrfCookie).isNotNull();
+        assertThat(csrfToken).isEqualTo(csrfCookie.getValue());
+
+        User user = userRepository.save(new User("Lucas", "csrf-expense@example.com", "hashed-password"));
+        mockMvc.perform(post("/api/expenses")
+                        .header("Origin", origin)
+                        .cookie(new jakarta.servlet.http.Cookie("token", jwtService.generateToken(user.getId())))
+                        .cookie(csrfCookie)
+                        .header("X-XSRF-TOKEN", csrfToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"category":"Moradia","description":"Aluguel","amount":1200.50,"expenseDate":"2026-05-10"}
+                                """))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.description").value("Aluguel"));
     }
 
     @Test

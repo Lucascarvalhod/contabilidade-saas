@@ -21,10 +21,12 @@ public final class SpaCsrfTokenRequestHandler implements CsrfTokenRequestHandler
 
     @Override
     public void handle(HttpServletRequest request, HttpServletResponse response, Supplier<CsrfToken> csrfToken) {
-        xor.handle(request, response, csrfToken);
         if ("GET".equals(request.getMethod()) && request.getRequestURI().endsWith(CSRF_BOOTSTRAP_PATH)) {
-            request.setAttribute("csrfToken", csrfToken.get());
+            plain.handle(request, response, csrfToken);
+            csrfToken.get();
+            return;
         }
+        xor.handle(request, response, csrfToken);
     }
 
     @Override
