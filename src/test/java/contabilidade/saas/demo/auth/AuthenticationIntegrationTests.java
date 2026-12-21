@@ -139,6 +139,18 @@ class AuthenticationIntegrationTests {
     }
 
     @Test
+    void allowsRenderFrontendCorsPreflight() throws Exception {
+        mockMvc.perform(options("/auth/login")
+                        .header("Origin", "https://dashboard-fullstack-x1kz.onrender.com")
+                        .header("Access-Control-Request-Method", "POST"))
+                .andExpect(status().isOk())
+                .andExpect(header().string(
+                        "Access-Control-Allow-Origin",
+                        "https://dashboard-fullstack-x1kz.onrender.com"))
+                .andExpect(header().string("Access-Control-Allow-Credentials", "true"));
+    }
+
+    @Test
     void meRequiresCookieAndRejectsInvalidCookie() throws Exception {
         mockMvc.perform(get("/api/auth/me"))
                 .andExpect(status().isUnauthorized());

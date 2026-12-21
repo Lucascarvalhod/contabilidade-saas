@@ -15,6 +15,8 @@ public class CorsConfig {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(List.of(
                 "http://localhost:5173",
+                "https://dashboard-fullstack-x1kz.onrender.com",
+                "https://dashboard-gastos-seven-gamma.vercel.app",
                 "https://dashboard-fullstack-uk19.vercel.app"));
         configuration.setAllowedOriginPatterns(List.of(
                 "https://dashboard-fullstack-*-lucasdevs-projects-fe86503e.vercel.app"));
