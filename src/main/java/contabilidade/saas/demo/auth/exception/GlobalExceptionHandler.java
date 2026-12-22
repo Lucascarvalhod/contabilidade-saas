@@ -3,6 +3,7 @@ package contabilidade.saas.demo.auth.exception;
 import contabilidade.saas.demo.expense.exception.ExpenseNotFoundException;
 import contabilidade.saas.demo.expense.exception.InvalidExpensePeriodException;
 import contabilidade.saas.demo.expense.exception.InvalidExpenseCategoryException;
+import contabilidade.saas.demo.expense.exception.InvalidExpenseSortException;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -62,6 +63,11 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(InvalidExpenseCategoryException.class)
     ResponseEntity<ApiError> handleInvalidExpenseCategory(InvalidExpenseCategoryException exception) {
+        return error(HttpStatus.BAD_REQUEST, exception.getMessage(), Map.of());
+    }
+
+    @ExceptionHandler(InvalidExpenseSortException.class)
+    ResponseEntity<ApiError> handleInvalidExpenseSort(InvalidExpenseSortException exception) {
         return error(HttpStatus.BAD_REQUEST, exception.getMessage(), Map.of());
     }
 

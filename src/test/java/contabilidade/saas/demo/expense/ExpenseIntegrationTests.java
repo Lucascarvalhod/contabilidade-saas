@@ -90,7 +90,51 @@ class ExpenseIntegrationTests {
                         .param("category", "Moradia")
                         .cookie(new jakarta.servlet.http.Cookie("token", token)))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.size").value(20))
                 .andExpect(jsonPath("$.totalElements").value(1));
+    }
+
+    @Test
+    void capsPageSizeAndRestrictsSortFields() throws Exception {
+        User user = userRepository.save(new User("Lucas", "lucas@example.com", "hash"));
+        for (int amount = 1; amount <= 101; amount++) {
+            expenseRepository.save(new Expense(
+                    user,
+                    ExpenseCategory.MORADIA,
+                    "Despesa " + amount,
+                    BigDecimal.valueOf(amount),
+                    LocalDate.of(2026, 5, 1)));
+        }
+        String token = jwtService.generateToken(user.getId());
+
+        mockMvc.perform(get("/api/expenses")
+                        .param("size", "10000")
+                        .param("sort", "amount,asc")
+                        .cookie(new jakarta.servlet.http.Cookie("token", token)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.size").value(100))
+                .andExpect(jsonPath("$.numberOfElements").value(100))
+                .andExpect(jsonPath("$.content[0].amount").value(1.0));
+
+        mockMvc.perform(get("/api/expenses")
+                        .param("sort", "untrustedField,asc")
+                        .cookie(new jakarta.servlet.http.Cookie("token", token)))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void limitsDashboardToTwentyFourInclusiveMonths() throws Exception {
+        User user = userRepository.save(new User("Lucas", "lucas@example.com", "hash"));
+        String token = jwtService.generateToken(user.getId());
+        jakarta.servlet.http.Cookie authCookie = new jakarta.servlet.http.Cookie("token", token);
+
+        mockMvc.perform(get("/api/expenses/dashboard?from=2026-01&to=2027-12")
+                        .cookie(authCookie))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/expenses/dashboard?from=2026-01&to=2028-01")
+                        .cookie(authCookie))
+                .andExpect(status().isBadRequest());
     }
 
     @Test

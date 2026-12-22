@@ -20,7 +20,6 @@ public interface ExpenseRepository extends JpaRepository<Expense, UUID> {
               and (:fromDate is null or e.expenseDate >= :fromDate)
               and (:toDate is null or e.expenseDate <= :toDate)
               and (:category is null or e.category = :category)
-            order by e.expenseDate desc, e.createdAt desc
             """)
     Page<Expense> findUserExpenses(UUID userId, LocalDate fromDate, LocalDate toDate,
                                    ExpenseCategory category, Pageable pageable);

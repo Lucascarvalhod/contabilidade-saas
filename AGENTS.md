@@ -62,24 +62,35 @@ substitua bibliotecas sem necessidade relacionada à task.
    │   └── SecurityConfig.java
    ├── security/
    │   ├── JwtAuthenticationFilter.java
-   │   └── JwtService.java
+   │   ├── JwtService.java
+   │   ├── SpaCsrfTokenRequestHandler.java
+   │   └── CsrfAccessDeniedHandler.java
+   ├── expense/
+   │   ├── controller/ExpenseController.java
+   │   ├── dto/ExpenseRequest.java, ExpenseResponse.java,
+   │   │   ExpenseDashboardResponse.java
+   │   ├── entity/Expense.java, ExpenseCategory.java
+   │   ├── exception/
+   │   ├── repository/ExpenseRepository.java
+   │   └── service/ExpenseService.java
    └── user/
        ├── entity/
        │   └── User.java
        └── repository/
-           └── UserRepository.java
+       └── UserRepository.java
 
    src/main/resources/
    ├── application.properties
    ├── application-dev.properties
    ├── application-prod.properties
    └── db/migration/
-       └── V1__create_users.sql
+       ├── V1__create_users.sql
+       └── V2__create_expenses.sql
 
    src/test/java/contabilidade/saas/demo/
    ├── DemoApplicationTests.java
-   └── auth/
-       └── AuthenticationIntegrationTests.java
+   ├── auth/AuthenticationIntegrationTests.java
+   └── expense/ExpenseIntegrationTests.java
 
    src/test/resources/
    └── application.properties
@@ -123,6 +134,65 @@ substitua bibliotecas sem necessidade relacionada à task.
   separadas automaticamente. Crie abstrações quando houver necessidade
   real, como múltiplas implementações, fronteira externa ou benefício
   claro para testes.
+3.3 Domínios e fluxos atualmente implementados
+- O domínio `user` contém `User` e `UserRepository`. A senha é persistida
+  somente como hash; `User` nunca deve ser exposta diretamente pela API.
+- O domínio `auth` contém cadastro, login, consulta do usuário autenticado,
+  DTOs e exceções de autenticação. O fluxo é `AuthController` ->
+  `AuthService` -> `UserRepository`/`JwtService`.
+- O domínio `expense` contém `Expense`, `ExpenseCategory`, DTOs,
+  `ExpenseController`, `ExpenseService`, `ExpenseRepository` e exceções
+  específicas. O fluxo é `ExpenseController` -> `ExpenseService` ->
+  `ExpenseRepository`.
+- Um `Expense` pertence a exatamente um `User` (`User 1:N Expense`). O
+  usuário dono deve ser obtido da identidade autenticada, nunca de um campo
+  enviado pelo cliente. Toda consulta, alteração, exclusão e agregação deve
+  filtrar pelo usuário autenticado; recursos fora desse escopo devem ser
+  tratados como inexistentes (404), sem permitir IDOR.
+- `ExpenseCategory` é enum fechado, com as categorias `MORADIA`,
+  `ALIMENTACAO`, `TRANSPORTE`, `LAZER` e `SAUDE`. Não criar CRUD ou tabela
+  de categorias sem requisito explícito.
+- Valores de gastos são monetários em BRL: usar `BigDecimal` no Java e
+  `NUMERIC(12,2)` no banco, sempre com valor maior que zero. Nunca usar
+  `double` ou `float` para esse fluxo.
+
+3.4 Contrato do módulo de despesas
+- Manter os endpoints REST existentes: `POST /api/expenses`,
+  `GET /api/expenses`, `GET /api/expenses/{id}`, `PUT /api/expenses/{id}`,
+  `DELETE /api/expenses/{id}` e `GET /api/expenses/dashboard`.
+- Listagens devem continuar paginadas e aceitar somente filtros previstos no
+  contrato, como categoria e período. Não carregar todos os gastos em
+  memória para gerar o dashboard; preferir agregações no banco.
+- O dashboard deve receber período inclusivo no formato `yyyy-MM`, validar
+  formato e ordem, e agregar por mês/ano e categoria respeitando o usuário
+  autenticado. Totais não devem ser persistidos em tabelas derivadas.
+- Requests e responses devem permanecer em DTOs. A API não deve aceitar
+  `userId`, `ownerId` ou qualquer identidade controlada pelo servidor no
+  payload de despesas.
+
+3.5 Estrutura atual de segurança transversal
+- `SecurityConfig` é a fonte central da `SecurityFilterChain`: rotas são
+  protegidas por padrão e somente cadastro, login e bootstrap de CSRF são
+  públicos.
+- A autenticação usa JWT HS256 emitido por `JwtService` e armazenado em
+  cookie HTTP-only chamado `token`. O `JwtAuthenticationFilter` valida o
+  cookie e define a identidade autenticada; não criar autenticação paralela.
+- Como o JWT é enviado automaticamente por cookie, CSRF permanece habilitado.
+  Operações de escrita exigem o token obtido em `GET /auth/csrf` e enviado
+  no cabeçalho `X-XSRF-TOKEN`. Não desabilitar CSRF para fazer testes ou
+  endpoints funcionarem; exceções devem ser limitadas aos endpoints públicos
+  de cadastro e login.
+- O cookie JWT e o cookie CSRF devem manter `Path=/`, `SameSite` e `Secure`
+  coerentes com o ambiente. Em produção, cookies cross-site exigem
+  `SameSite=None`, `Secure=true` e HTTPS. O token JWT nunca deve ir para
+  `localStorage`, `sessionStorage`, URL ou logs.
+- O cookie `XSRF-TOKEN` é intencionalmente legível pelo cliente SPA para o
+  fluxo configurado em `CookieCsrfTokenRepository`; isso não se aplica ao
+  cookie JWT, que deve permanecer `HttpOnly`.
+- CORS é configurado exclusivamente em `CorsConfig`. Ao adicionar uma
+  origem, justificar a necessidade e preservar `allowCredentials=true`
+  somente para as origens confiáveis explicitamente permitidas.
+
 4. Princípios obrigatórios de implementação
    Aplicar os princípios SOLID de maneira pragmática:
 - SRP: cada classe deve ter uma responsabilidade principal.
