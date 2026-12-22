@@ -18,9 +18,9 @@
     "semantic_hash": "770a14ac232541a853304b76cc4548da"
   },
   "src/main/java/contabilidade/saas/demo/auth/controller/AuthController.java": {
-    "mtime": 1797562507.561,
-    "seen": 1797605650.2475877,
-    "ast_hash": "818550a88233f5bfe2610cce19ef18e1",
+    "mtime": 1797824237.5688229,
+    "seen": 1797876521.356719,
+    "ast_hash": "951b548ef79090b0f0adef1ca02427a4",
     "semantic_hash": ""
   },
   "src/main/java/contabilidade/saas/demo/auth/dto/ApiMessage.java": {
@@ -84,15 +84,15 @@
     "semantic_hash": ""
   },
   "src/main/java/contabilidade/saas/demo/config/CorsConfig.java": {
-    "mtime": 1797556832.16,
-    "seen": 1797605650.2505462,
-    "ast_hash": "4519b593d4043d4ab929865be97c5404",
+    "mtime": 1797823359.669783,
+    "seen": 1797876521.3597453,
+    "ast_hash": "cc62263ec306e7bc2e6df51d50dd1a0e",
     "semantic_hash": ""
   },
   "src/main/java/contabilidade/saas/demo/config/SecurityConfig.java": {
-    "mtime": 1797385219.4481473,
-    "seen": 1797605650.2505498,
-    "ast_hash": "e92fac5a430e8aa0c67a0b9f159d9961",
+    "mtime": 1797824237.622821,
+    "seen": 1797876521.3597481,
+    "ast_hash": "6d91246d05a7dd662b121f41dba179e6",
     "semantic_hash": ""
   },
   "src/main/java/contabilidade/saas/demo/security/JwtAuthenticationFilter.java": {
@@ -126,9 +126,9 @@
     "semantic_hash": "cc8f74a83c2fceb2030aae22465cfb5d"
   },
   "src/test/java/contabilidade/saas/demo/auth/AuthenticationIntegrationTests.java": {
-    "mtime": 1797538333.9820893,
-    "seen": 1797605650.2547066,
-    "ast_hash": "7d595baa3b9a9e9917d92a90036e472a",
+    "mtime": 1797824497.84046,
+    "seen": 1797876521.3642826,
+    "ast_hash": "c411625db6ff915ea5358896fc6d768b",
     "semantic_hash": ""
   },
   "src/main/java/contabilidade/saas/demo/auth/exception/UserNotFoundException.java": {
@@ -216,21 +216,33 @@
     "semantic_hash": ""
   },
   "src/test/java/contabilidade/saas/demo/expense/ExpenseIntegrationTests.java": {
-    "mtime": 1797435671.664,
-    "seen": 1797605650.25471,
-    "ast_hash": "8205a60882fe3d7ec1dd4be54d98a14c",
+    "mtime": 1797824456.4683847,
+    "seen": 1797876521.3642857,
+    "ast_hash": "3bd79e4906e8cd8ff58adf12341f4c51",
     "semantic_hash": ""
   },
   "DOCS/TASK-DASHBOARD-GASTOS.md": {
-    "mtime": 1797098548.4440277,
-    "seen": 1797211608.9621289,
-    "ast_hash": "72c863284bf44fedcae01dfc0ef98ae4",
+    "mtime": 1797782373.9544475,
+    "seen": 1797876521.3645334,
+    "ast_hash": "81bedfb65111c5c15830ce70734fc40c",
     "semantic_hash": ""
   },
   "src/main/java/contabilidade/saas/demo/security/CsrfAccessDeniedHandler.java": {
     "mtime": 1797384404.8893354,
     "seen": 1797605650.25365,
     "ast_hash": "2f88d3a9fd4147d9559ee8ba49787455",
+    "semantic_hash": ""
+  },
+  "src/main/java/contabilidade/saas/demo/auth/dto/CsrfTokenResponse.java": {
+    "mtime": 1797781892.646966,
+    "seen": 1797876521.357592,
+    "ast_hash": "f537652b023d375db04df79e7bb51f1e",
+    "semantic_hash": ""
+  },
+  "src/main/java/contabilidade/saas/demo/security/SpaCsrfTokenRequestHandler.java": {
+    "mtime": 1797824347.2247274,
+    "seen": 1797876521.3634846,
+    "ast_hash": "4643f3bd6ea1ab5c5deaf5ebb3a38de9",
     "semantic_hash": ""
   }
 }

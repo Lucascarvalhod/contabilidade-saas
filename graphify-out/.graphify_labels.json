@@ -1,17 +1,1 @@
-{
-  "0": "AuthenticationIntegrationTests.java",
-  "1": "AuthController.java",
-  "2": "User",
-  "3": "ExpenseRepository.java",
-  "4": "SecurityConfig.java",
-  "5": "ExpenseController.java",
-  "6": "GlobalExceptionHandler.java",
-  "7": "mvnw",
-  "8": "DemoApplication.java",
-  "9": "contabilidade.saas:demo",
-  "10": "ExpenseCategory.java",
-  "11": "Plano de implementação — Dashboard de gastos",
-  "12": "AGENTS.md",
-  "13": "JwtAuthenticationFilter.java",
-  "14": "cookiecsrftokenrepository"
-}
+{"0": "AuthenticationIntegrationTests.java", "1": "AuthController.java", "2": "Expense", "3": "ExpenseRequest.java", "4": "SecurityConfig.java", "5": "ExpenseController.java", "6": "GlobalExceptionHandler.java", "7": "mvnw", "8": "DemoApplication.java", "9": "contabilidade.saas:demo", "11": "Plano de implementação — Dashboard de gastos", "12": "AGENTS.md", "13": "JwtAuthenticationFilter.java"}
