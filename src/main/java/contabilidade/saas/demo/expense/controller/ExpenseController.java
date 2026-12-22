@@ -10,6 +10,7 @@ import java.time.YearMonth;
 import java.util.UUID;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
@@ -43,7 +44,11 @@ public class ExpenseController {
                                      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
                                      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
                                      @RequestParam(required = false) String category,
-                                     @PageableDefault(size = 20) Pageable pageable) {
+                                     @PageableDefault(
+                                             size = 20,
+                                             sort = {"expenseDate", "createdAt", "id"},
+                                             direction = Sort.Direction.DESC)
+                                     Pageable pageable) {
         return expenseService.list(userId, from, to, category, pageable);
     }
 
