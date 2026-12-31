@@ -60,9 +60,9 @@
     "semantic_hash": "49e213b838fd49082e16ac557ae92de0"
   },
   "src/main/java/contabilidade/saas/demo/auth/exception/GlobalExceptionHandler.java": {
-    "mtime": 1797099434.8784943,
-    "seen": 1797211608.95903,
-    "ast_hash": "5c8065916052e8bc278c847e2d4d3d2b",
+    "mtime": 1797979053.169609,
+    "seen": 1798571901.6597412,
+    "ast_hash": "4f2b16ea8c7cb35fd0c00b4dcdaa4f45",
     "semantic_hash": ""
   },
   "src/main/java/contabilidade/saas/demo/auth/exception/InvalidCredentialsException.java": {
@@ -138,21 +138,21 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797093092.1101863,
-    "seen": 1797211608.9621265,
-    "ast_hash": "72df1d9c32e36f328f1dce9213d13bb4",
+    "mtime": 1797979053.1676104,
+    "seen": 1798571901.6654215,
+    "ast_hash": "3b786608111b8ade6cbe8cead1fce32d",
     "semantic_hash": ""
   },
   "docker-compose.yml": {
-    "mtime": 1797008033.6466994,
-    "seen": 1797091391.7078867,
-    "ast_hash": "3d3dc953b738ee9f6aacf7bf6ff05a89",
+    "mtime": 1797975103.126,
+    "seen": 1798571901.6656559,
+    "ast_hash": "0b70318c89caeb10a62228b321e32089",
     "semantic_hash": ""
   },
   "src/main/java/contabilidade/saas/demo/expense/controller/ExpenseController.java": {
-    "mtime": 1797099434.5564933,
-    "seen": 1797211608.9606023,
-    "ast_hash": "2622d83c46fd7317d6cccb091c2c93bf",
+    "mtime": 1797979053.1706083,
+    "seen": 1798571901.6612267,
+    "ast_hash": "ffc599ecca480e5cd862e58609addcec",
     "semantic_hash": ""
   },
   "src/main/java/contabilidade/saas/demo/expense/dto/ExpenseDashboardResponse.java": {
@@ -204,21 +204,21 @@
     "semantic_hash": ""
   },
   "src/main/java/contabilidade/saas/demo/expense/repository/ExpenseRepository.java": {
-    "mtime": 1797099144.647463,
-    "seen": 1797211608.9606316,
-    "ast_hash": "8cbccc9f1eb2078dc47e6c4172893c68",
+    "mtime": 1797979053.172609,
+    "seen": 1798571901.6632202,
+    "ast_hash": "228669803a69dadac56a5e05a8fa89c2",
     "semantic_hash": ""
   },
   "src/main/java/contabilidade/saas/demo/expense/service/ExpenseService.java": {
-    "mtime": 1797099434.247492,
-    "seen": 1797211608.9606335,
-    "ast_hash": "e5861a699b7a08d3daa8d439d8ea04e9",
+    "mtime": 1797979053.1736088,
+    "seen": 1798571901.6632228,
+    "ast_hash": "2c428fead2b03f29852bd68faae30340",
     "semantic_hash": ""
   },
   "src/test/java/contabilidade/saas/demo/expense/ExpenseIntegrationTests.java": {
-    "mtime": 1797824456.4683847,
-    "seen": 1797876521.3642857,
-    "ast_hash": "3bd79e4906e8cd8ff58adf12341f4c51",
+    "mtime": 1797979053.1756096,
+    "seen": 1798571901.665418,
+    "ast_hash": "5f5bc7c9da9bf692006e764e6af94f0d",
     "semantic_hash": ""
   },
   "DOCS/TASK-DASHBOARD-GASTOS.md": {
@@ -243,6 +243,12 @@
     "mtime": 1797824347.2247274,
     "seen": 1797876521.3634846,
     "ast_hash": "4643f3bd6ea1ab5c5deaf5ebb3a38de9",
+    "semantic_hash": ""
+  },
+  "src/main/java/contabilidade/saas/demo/expense/exception/InvalidExpenseSortException.java": {
+    "mtime": 1797979053.1716092,
+    "seen": 1798571901.6632166,
+    "ast_hash": "bf8ec786a2988265ce85b93b15efcf0c",
     "semantic_hash": ""
   }
 }
